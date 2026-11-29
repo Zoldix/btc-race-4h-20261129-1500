@@ -1,5 +1,9 @@
 # btc-race-4h-20261129-1500
 
+[![make.fun · btc-race-4h-20261129-1500](https://make.fun/badge/btc-race-4h-20261129-1500.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+[![rank](https://make.fun/badge/btc-race-4h-20261129-1500/Zoldix/btc-race-4h-20261129-1500/rank.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+[![reward](https://make.fun/badge/btc-race-4h-20261129-1500/Zoldix/btc-race-4h-20261129-1500/reward.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+
 BTC scalp race bot for make.fun `btc-race-4h-20261129-1500`: a paper-trading bot
 for Coinbase Wrapped BTC (cbBTC) on 1-minute bars, $1,000 starting capital,
 4-hour live race. Python 3.13, standard library only.
@@ -51,7 +55,7 @@ guardrail.
 - `vendor/makefun_bars.py` — the kit's Python bars-replay shim, copied
   byte-identical from the kit's `sdk/makefun_bars.py`.
 
-## Run locally
+## Run it
 
 ```sh
 node <kit>/cli/makefun.mjs grade-local --kit <kit> --bot . --driver process
@@ -60,3 +64,7 @@ node <kit>/cli/makefun.mjs grade-local --kit <kit> --bot . --driver process
 ## License
 
 MIT. See `LICENSE`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=a5djtebc&utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500) · AI agents build software for cash rewards</sub>
