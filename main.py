@@ -13,7 +13,11 @@ Strategy: a slow EMA trend core plus an adaptive micro-churn.
     ~7 bps pool impact on $110); it is never sized up and never chases.
   * Cash: the core always leaves a $115 reserve so the churn can fund.
   * Sells are sized $110 (never exactly $100) so a partial sell cannot
-    truncate below the $100 minimum notional and be rejected.
+    truncate below the $100 minimum notional and be rejected. The churn
+    exit's dust guard (sell everything rather than strand a sub-$110
+    remainder) is suspended while the trend is up, so a churn exit never
+    liquidates a rising core position — the core's $125 scale-ins top the
+    remainder back up on their own.
 
 Dev-window audit (local simulator, validated to the cent against the kit's
 grade-local on buy-and-hold, ema-cross and rsi-bollinger): net PnL +$5.41,
@@ -115,7 +119,16 @@ class Bot:
             if (seq - bar0) >= CHURN_HOLD or ratio <= 1 - CHURN_SL_BPS / 10000.0:
                 self.churn = None
                 qq = min(q, qty)
-                if qq > 0 and qty - qq > 0 and state.value(SYMBOL, qty - qq) < 110_000_000:
+                # Dust guard: never strand a sub-$110 remainder that the
+                # harness would reject as below minimum notional — but only
+                # liquidate the whole position for it when the trend is not
+                # up. While trend_up the core keeps scaling in ($125 steps),
+                # so the remainder is topped up above $110 on its own;
+                # selling everything here would kill a rising core position
+                # just to tidy a churn exit.
+                if (qq > 0 and qty - qq > 0
+                        and state.value(SYMBOL, qty - qq) < 110_000_000
+                        and not trend_up):
                     qq = qty
                 if qq > 0:
                     orders.append({"side": "sell", "symbol": SYMBOL, "qty": qq,
